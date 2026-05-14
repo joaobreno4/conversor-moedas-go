@@ -1,34 +1,34 @@
 name: Go CI
 
-   on:
-     push:
-       branches: [ main ]
-     pull_request:
-       branches: [ main ]
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
-   jobs:
-     build-and-test:
-       runs-on: ubuntu-latest
-       steps:
-         - uses: actions/checkout@v4
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-         - name: Set up Go
-           uses: actions/setup-go@v5
-           with:
-             go-version: '1.22'
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
 
-         - name: Build Go Binary
-           run: go build -v -o convert main.go
+      - name: Build Go Binary
+        run: go build -v -o convert main.go
 
-         - name: Test Docker Build
-           run: docker build -t conversor-test .
+      - name: Test Docker Build
+        run: docker build -t conversor-test .
 
-         - name: Run Integration Test in Docker
-           run: |
-             RESULT=$(docker run --rm conversor-test 100 USD)
-             if [ "$RESULT" == "15.10" ]; then
-               echo "Success: Output is 15.10"
-             else
-               echo "Failure: Output was $RESULT"
-               exit 1
-             fi
+      - name: Run Integration Test in Docker
+        run: |
+          RESULT=$(docker run --rm conversor-test 100 USD)
+          if [ "$RESULT" == "15.10" ]; then
+            echo "Success: Output is 15.10"
+          else
+            echo "Failure: Output was $RESULT"
+            exit 1
+          fi
